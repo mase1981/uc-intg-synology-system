@@ -81,6 +81,8 @@ class SynologySetupFlow(BaseSetupFlow[SynologyConfig]):
                  {"id": "celsius", "label": {"en": "Celsius (°C)"}},
                  {"id": "fahrenheit", "label": {"en": "Fahrenheit (°F)"}},
              ]}}},
+            {"id": "use_webview", "label": {"en": "Add DSM web view (Remote firmware 2.14.0+)"},
+             "field": {"checkbox": {"value": _as_bool(pick("use_webview", False), False)}}},
             {"id": "otp_code", "label": {"en": "2FA Code (Optional)"},
              "field": {"text": {"value": ""}}},
         ]
@@ -94,6 +96,7 @@ class SynologySetupFlow(BaseSetupFlow[SynologyConfig]):
         password = str(input_values.get("password", ""))
         otp_code = str(input_values.get("otp_code", "")).strip()
         use_https = _as_bool(input_values.get("use_https"), True)
+        use_webview = _as_bool(input_values.get("use_webview"), False)
         temperature_unit = str(input_values.get("temperature_unit", "celsius")).lower()
         if temperature_unit not in _TEMPERATURE_UNITS:
             temperature_unit = "celsius"
@@ -105,6 +108,7 @@ class SynologySetupFlow(BaseSetupFlow[SynologyConfig]):
             return self.get_manual_entry_form(message, {
                 "host": host, "port": input_values.get("port", 5001), "username": username,
                 "use_https": use_https, "temperature_unit": temperature_unit,
+                "use_webview": use_webview,
             })
 
         if not host or not (_HOSTNAME.match(host)):
@@ -159,4 +163,5 @@ class SynologySetupFlow(BaseSetupFlow[SynologyConfig]):
             temperature_unit=temperature_unit,
             device_token=device_token,
             available_packages=packages,
+            use_webview=use_webview,
         )

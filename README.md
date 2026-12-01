@@ -207,6 +207,7 @@ docker run -d --name uc-intg-synology-system --restart unless-stopped --network 
 4. Integration will create entities:
    - **Synology System Monitor**: Media Player entity for dashboard
    - **Synology System Control**: Remote entity for system commands
+   - **Synology DSM** (optional): Web view of the DSM interface. Enable **Add DSM web view** in setup (requires Remote firmware 2.14.0 or newer); sign in to DSM once in the page.
 
 ## Using the Integration
 

@@ -15,6 +15,7 @@ from uc_intg_synology_system.device import SynologyDevice
 from uc_intg_synology_system.media_player import SynologySystemDashboard
 from uc_intg_synology_system.remote import SynologySystemRemote
 from uc_intg_synology_system.sensor import create_sensors
+from uc_intg_synology_system.webview import create_webview
 
 # Changing the driver_id would make the Remote treat an upgrade as a new integration.
 DRIVER_ID = "uc_synology_system"
@@ -37,6 +38,7 @@ class SynologyDriver(BaseIntegrationDriver[SynologyDevice, SynologyConfig]):
                 SynologySystemDashboard,
                 SynologySystemRemote,
                 _create_camera_monitor,
+                create_webview,
             ],
             driver_id=DRIVER_ID,
         )

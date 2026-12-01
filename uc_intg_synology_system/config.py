@@ -55,6 +55,7 @@ class SynologyConfig:
     available_packages: Dict[str, Any] = field(default_factory=dict)
     enabled_features: Dict[str, bool] = field(default_factory=_default_features)
     polling_intervals: Dict[str, int] = field(default_factory=_default_polling)
+    use_webview: bool = False
 
     def is_configured(self) -> bool:
         return bool(self.host and self.port and self.username and self.password)
